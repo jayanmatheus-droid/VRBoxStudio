@@ -226,7 +226,7 @@ class MainActivity : Activity() {
                     finally { image.close() }
                 }
                 provider.unbindAll()
-                provider.bindToLifecycle(this, CameraSelector.DEFAULT_FRONT_CAMERA, preview, analysis)
+                provider.bindToLifecycle(this as androidx.lifecycle.LifecycleOwner, CameraSelector.DEFAULT_FRONT_CAMERA, preview, analysis)
                 statusView?.text = "Câmera ativa • mostre as mãos à lente"
             } catch (e: Exception) {
                 statusView?.text = "Não foi possível iniciar câmera frontal: ${e.message}"
